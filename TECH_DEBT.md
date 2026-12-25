@@ -1,7 +1,7 @@
 # Review: tech debt và hiệu năng
 
 Phạm vi: `kohii-core`, `kohii-exoplayer`, hai app sample, cấu hình build và CI, trên nhánh `media3`
-(Media3 1.10.1; đã bỏ `kohii-androidx`, `kohii-ads`, `kohii-experiments`).
+(Media3 1.11.2; đã bỏ `kohii-androidx`, `kohii-ads`, `kohii-experiments`).
 
 Mức ưu tiên: **P0** là lỗi hoặc thứ đang hỏng, **P1** nên làm sớm, **P2** dọn dẹp khi có thời gian.
 
@@ -24,12 +24,19 @@ Bằng chứng (đối chiếu mã nguồn `androidx/media`):
 - `PlayerControlView` bản 1.8.0, trong `updateProgress()`, gọi `isScrubbingModeEnabled()` qua
   reflection lên mọi player là `ExoPlayer`: màn nào hiện thanh điều khiển sẽ crash nếu
   `KohiiExoPlayer` được build với Media3 cũ hơn.
+- Từ 1.10.1 lên 1.11.2, `ExoPlayer` thêm 1 hàm abstract: `setEnforceAdPlaybackOnTimelineRefresh`.
+  `PlayerView` và `PlayerControlView` không đổi giữa hai bản này nên không gọi hàm đó.
+
+Chiều ngược lại cũng cần kiểm tra mỗi lần nâng Media3: nếu một hàm abstract được đổi thành hàm default
+của Java, delegation của Kotlin sẽ ngừng chuyển tiếp nó mà build vẫn qua. Đã gặp với
+`Player.getAudioSessionId` (1.10) và `MediaSource.prepareSource` (1.11). Dấu hiệu nhận biết là hàm đó
+biến mất khỏi file `.api` sau khi chạy `apiDump`.
 
 **Không bỏ được `KohiiExoPlayer`, cũng không nên đổi nó sang `ForwardingPlayer`**: client tạo
 trực tiếp `KohiiExoPlayer(...)` trong `PlayerPool` riêng và kiểm tra `player is ExoPlayer` (để trả
 `AudioAttributes` về mặc định khi reset). Đổi sang `ForwardingPlayer` sẽ làm kiểm tra đó âm thầm sai.
 
-Cách xử lý: quy định nâng Media3 ở Kohii và app cùng lúc (hiện cùng là 1.10.1). App nên khai báo
+Cách xử lý: quy định nâng Media3 ở Kohii và app cùng lúc (Kohii hiện dùng 1.11.2). App nên khai báo
 mọi module Media3 (kể cả `media3-datasource-okhttp`, `media3-exoplayer-hls`) bằng cùng một biến
 version.
 
@@ -114,9 +121,8 @@ Nên dùng `LruCache`.
   nếu không còn chỗ nào dùng.
 - **P2. Jetifier vẫn bật** (`android.enableJetifier=true`) dù có thể không còn thư viện support cũ;
   làm build chậm. Kiểm tra bằng `./gradlew checkJetifier` rồi tắt.
-- **P2. Version không đồng bộ**: `gradle.properties` ghi `VERSION_NAME=1.4.0.2017001`,
-  `libs.versions.toml` ghi `1.5.0.2018005-SNAPSHOT`. Cách đặt version theo số ExoPlayer
-  (`2018005` = 2.18.5) không còn đúng với Media3.
+- **P2. Version phải sửa tay ở hai nơi**: `VERSION_NAME` trong `gradle.properties` và `release-name`
+  trong `libs.versions.toml` (hiện cùng là 2.1.0). Bản JitPack lấy version từ git tag.
 - **P2. Javadoc bị tắt** ở `kohii-core`, và lint tắt `RestrictedApi`, `VisibleForTests`,
   `UnusedResources`, `UnusedIds` ở mọi module.
 - **P2. `.github/FUNDING.yml`** trỏ tới tài khoản tác giả gốc.
@@ -129,4 +135,4 @@ Nên dùng `LruCache`.
 2. Bỏ Toast tự hiện trong `PlayerViewBridge`.
 3. Dọn pool khi thiếu bộ nhớ, sửa `MemoryMode.LOW` trên Android 14+.
 4. Viết test cho logic chọn video trước khi tối ưu đường refresh.
-5. Dọn code chết, API deprecated, version name.
+5. Dọn code chết, API deprecated.
