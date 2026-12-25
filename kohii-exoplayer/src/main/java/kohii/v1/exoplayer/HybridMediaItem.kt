@@ -20,10 +20,20 @@ package kohii.v1.exoplayer
 
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.analytics.PlayerId
 import androidx.media3.exoplayer.source.MediaSource
+import androidx.media3.exoplayer.upstream.BandwidthMeter
 import kohii.v1.media.Media
 
 class HybridMediaItem(
   val media: Media,
   val mediaSource: MediaSource,
-) : Media by media, MediaSource by mediaSource
+) : Media by media, MediaSource by mediaSource {
+  // Media3 1.11 declares this as a Java default method of MediaSource (which ends up throwing an
+  // IllegalStateException), and Kotlin's interface delegation does not forward default methods.
+  override fun prepareSource(
+    caller: MediaSource.MediaSourceCaller,
+    playerId: PlayerId,
+    bandwidthMeter: BandwidthMeter,
+  ) = mediaSource.prepareSource(caller, playerId, bandwidthMeter)
+}

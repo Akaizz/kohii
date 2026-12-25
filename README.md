@@ -45,7 +45,7 @@ repositories {
 Then add the dependency to your module's build.gradle:
 
 ```groovy
-// <version> is a git tag (for example 2.0.2-media3), a commit hash, or <branch>-SNAPSHOT
+// <version> is a git tag (for example 2.1.0-media3), a commit hash, or <branch>-SNAPSHOT
 // (for example main-SNAPSHOT).
 implementation "com.github.Akaizz.kohii:kohii-exoplayer:<version>" // also brings kohii-core
 ```
@@ -53,7 +53,7 @@ implementation "com.github.Akaizz.kohii:kohii-exoplayer:<version>" // also bring
 `kohii-exoplayer` brings Media3 ExoPlayer (`androidx.media3:media3-exoplayer`, `media3-ui`) and the
 DASH, HLS and SmoothStreaming modules transitively.
 
-If your app also declares Media3 modules, use **the same Media3 version as Kohii (1.10.1)** for all
+If your app also declares Media3 modules, use **the same Media3 version as Kohii (1.11.2)** for all
 of them. `KohiiExoPlayer` implements `ExoPlayer`, so it only knows the methods of the Media3 version
 Kohii was built with: with a newer Media3, calling a method added later crashes with
 `AbstractMethodError`.
@@ -83,10 +83,10 @@ kohii.setUp(videoUrl).bind(playerView);
 
 ## Requirements
 
-- Android 7.0+ (min SDK 24), compile SDK 36 (required by Media3 1.10).
-- Kotlin 2.x: the library is built with Kotlin 2.1.0, and Media3 1.10 contains Kotlin 2 code that
-  Kotlin 1.x cannot read. Java callers are supported too.
-- Media3 1.10.1, if your app declares Media3 modules itself (see [Setup](#setup)).
+- Android 7.0+ (min SDK 24), compile SDK 36 (required by Media3 1.11).
+- Kotlin 2.1 or newer: the library is built with Kotlin 2.1.0, and Media3 1.11 brings
+  `kotlin-stdlib` 2.2.10, which Kotlin 2.0 and older cannot read. Java callers are supported too.
+- Media3 1.11.2, if your app declares Media3 modules itself (see [Setup](#setup)).
 
 ## License
 

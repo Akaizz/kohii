@@ -68,7 +68,7 @@ public final class kohii/v1/exoplayer/HybridMediaItem : androidx/media3/exoplaye
 	public fun getType ()Ljava/lang/String;
 	public fun getUri ()Landroid/net/Uri;
 	public fun maybeThrowSourceInfoRefreshError ()V
-	public fun prepareSource (Landroidx/media3/exoplayer/source/MediaSource$MediaSourceCaller;Landroidx/media3/datasource/TransferListener;Landroidx/media3/exoplayer/analytics/PlayerId;)V
+	public fun prepareSource (Landroidx/media3/exoplayer/source/MediaSource$MediaSourceCaller;Landroidx/media3/exoplayer/analytics/PlayerId;Landroidx/media3/exoplayer/upstream/BandwidthMeter;)V
 	public fun releasePeriod (Landroidx/media3/exoplayer/source/MediaPeriod;)V
 	public fun releaseSource (Landroidx/media3/exoplayer/source/MediaSource$MediaSourceCaller;)V
 	public fun removeDrmEventListener (Landroidx/media3/exoplayer/drm/DrmSessionEventListener;)V
@@ -257,6 +257,7 @@ public class kohii/v1/exoplayer/KohiiExoPlayer : androidx/media3/exoplayer/ExoPl
 	public fun setDeviceMuted (ZI)V
 	public fun setDeviceVolume (I)V
 	public fun setDeviceVolume (II)V
+	public fun setEnforceAdPlaybackOnTimelineRefresh (Z)V
 	public fun setForegroundMode (Z)V
 	public fun setHandleAudioBecomingNoisy (Z)V
 	public fun setImageOutput (Landroidx/media3/exoplayer/image/ImageOutput;)V

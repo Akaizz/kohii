@@ -1,6 +1,25 @@
 # Change Log
 
-## [Unreleased]
+## [2.1.0-media3]
+
+### Changed
+
+- Updated AndroidX Media3 from 1.10.1 to 1.11.2. Apps must update their own Media3 modules to 1.11.2
+  together with Kohii, as `KohiiExoPlayer` only knows the methods of the Media3 version it was built
+  with (Media3 1.11 adds `ExoPlayer.setEnforceAdPlaybackOnTimelineRefresh`).
+- Apps need Kotlin 2.1 or newer: Media3 1.11 brings `kotlin-stdlib` 2.2.10, which Kotlin 2.0 cannot
+  read.
+- `VERSION_NAME`, and the version in the default user agent and the sample apps, now follow the
+  release version instead of the former ExoPlayer based one.
+
+### Fixed
+
+- (kohii-exoplayer): `HybridMediaItem.prepareSource()` is forwarded to the wrapped `MediaSource`.
+  Media3 1.11 turned it into a Java default method, which Kotlin's interface delegation does not
+  forward, so playing a `HybridMediaItem` as a `MediaSource` would fail with an
+  `IllegalStateException`.
+
+## [2.0.5-media3]
 
 ### Added
 
